@@ -1,0 +1,12 @@
+data/
+models/
+cache/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+*.partial
+*.jsonl.gz
+*_per_query.csv
+reports/
+results/analysis.json

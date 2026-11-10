@@ -1,0 +1,34 @@
+{
+  "corpus_encode_seconds": 87.813,
+  "splits": {
+    "dev": {
+      "ndcg_at_10": 0.3822587427100824,
+      "recall_at_100": 0.684414319014319,
+      "queries": 500,
+      "run_seconds": 0.277,
+      "query_encode_seconds": 0.159,
+      "search_seconds": 2.623
+    },
+    "test": {
+      "ndcg_at_10": 0.3744718656175003,
+      "recall_at_100": 0.6811704756149201,
+      "queries": 648,
+      "run_seconds": 0.342,
+      "query_encode_seconds": 0.232,
+      "search_seconds": 2.796
+    }
+  },
+  "config": {
+    "model": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "batch_size": 48,
+    "max_tokens": 512,
+    "depth": 100,
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "encoder_dtype": "torch.float16",
+    "pool_and_search_dtype": "float32"
+  }
+}

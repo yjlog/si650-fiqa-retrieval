@@ -1,0 +1,37 @@
+{
+  "splits": {
+    "train": {
+      "queries": 5500,
+      "positive_pairs": 14166,
+      "positives_per_query": 2.5756363636363635
+    },
+    "dev": {
+      "queries": 500,
+      "positive_pairs": 1238,
+      "positives_per_query": 2.476
+    },
+    "test": {
+      "queries": 648,
+      "positive_pairs": 1706,
+      "positives_per_query": 2.632716049382716
+    }
+  },
+  "corpus": {
+    "records": 57638,
+    "nonempty_titles": 0,
+    "empty": 38,
+    "duplicate_text_records": 39,
+    "mean_words": 132.90447274367605,
+    "median_words": 90.0,
+    "max_words": 2973
+  },
+  "queries": {
+    "records": 6648,
+    "nonempty_titles": 0,
+    "empty": 0,
+    "duplicate_text_records": 0,
+    "mean_words": 10.82205174488568,
+    "median_words": 10.0,
+    "max_words": 31
+  }
+}
