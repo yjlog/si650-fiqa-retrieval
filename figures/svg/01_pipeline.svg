@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="450pt" viewBox="0 0 864 450" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-20T17:04:11.402247</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 450
+L 864 450
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.93504 301.896
+L 197.37216 301.896
+Q 211.83552 301.896 211.83552 296.5905
+L 211.83552 191.6595
+Q 211.83552 186.354 197.37216 186.354
+L 51.93504 186.354
+Q 37.47168 186.354 37.47168 191.6595
+L 37.47168 296.5905
+Q 37.47168 301.896 51.93504 301.896
+z
+" clip-path="url(#p9ad0050e73)" style="fill: #152d43"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 280.93824 182.817
+L 572.616 182.817
+Q 587.07936 182.817 587.07936 177.5115
+L 587.07936 110.3085
+Q 587.07936 105.003 572.616 105.003
+L 280.93824 105.003
+Q 266.47488 105.003 266.47488 110.3085
+L 266.47488 177.5115
+Q 266.47488 182.817 280.93824 182.817
+z
+" clip-path="url(#p9ad0050e73)" style="fill: #455e72"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 280.93824 283.032
+L 572.616 283.032
+Q 587.07936 283.032 587.07936 277.7265
+L 587.07936 210.5235
+Q 587.07936 205.218 572.616 205.218
+L 280.93824 205.218
+Q 266.47488 205.218 266.47488 210.5235
+L 266.47488 277.7265
+Q 266.47488 283.032 280.93824 283.032
+z
+" clip-path="url(#p9ad0050e73)" style="fill: #3866ab"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 280.93824 383.247
+L 572.616 383.247
+Q 587.07936 383.247 587.07936 377.9415
+L 587.07936 310.7385
+Q 587.07936 305.433 572.616 305.433
+L 280.93824 305.433
+Q 266.47488 305.433 266.47488 310.7385
+L 266.47488 377.9415
+Q 266.47488 383.247 280.93824 383.247
+z
+" clip-path="url(#p9ad0050e73)" style="fill: #007866"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 665.0208 301.896
+L 811.26144 301.896
+Q 825.7248 301.896 825.7248 296.5905
+L 825.7248 191.6595
+Q 825.7248 186.354 811.26144 186.354
+L 665.0208 186.354
+Q 650.55744 186.354 650.55744 191.6595
+L 650.55744 296.5905
+Q 650.55744 301.896 665.0208 301.896
+z
+" clip-path="url(#p9ad0050e73)" style="fill: #152d43"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="124.6536" y="227.551288" transform="rotate(-0 124.6536 227.551288)">FiQA inputs</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(77.10785 253.558312)">57,638 passages</text>
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(72.978725 267.3764)">500 dev questions</text>
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(72.54035 281.194487)">648 test questions</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="134.127328" transform="rotate(-0 426.77712 134.127328)">Random</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="160.37036" transform="rotate(-0 426.77712 160.37036)">Sample 100 unique IDs per seed</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 212.79431 242.366467
+Q 239.155421 194.017094 264.713738 147.140142
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 259.574701 150.716495
+L 264.713738 147.140142
+L 264.491398 153.397183
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 588.15063 145.60125
+Q 618.819821 194.019744 648.591617 241.021488
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 647.960438 234.792394
+L 648.591617 241.021488
+L 643.229634 237.788975
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="234.342327" transform="rotate(-0 426.77712 234.342327)">BM25</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="260.58536" transform="rotate(-0 426.77712 260.58536)">Porter stems and inverted lists</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 213.833138 244.125
+Q 239.153161 244.125 262.796132 244.125
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 257.196132 241.325
+L 262.796132 244.125
+L 257.196132 246.925
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 589.082422 244.125
+Q 618.819986 244.125 646.8805 244.125
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 641.2805 241.325
+L 646.8805 244.125
+L 641.2805 246.925
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="334.557327" transform="rotate(-0 426.77712 334.557327)">E5-small-v2</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'; text-anchor: middle" x="426.77712" y="360.80036" transform="rotate(-0 426.77712 360.80036)">Normalized vectors and exact search</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 212.79431 245.883533
+Q 239.155421 294.232906 264.713738 341.109858
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 264.491398 334.852817
+L 264.713738 341.109858
+L 259.574701 337.533505
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 588.15063 342.64875
+Q 618.819821 294.230256 648.591617 247.228512
+" style="fill: none; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 643.229634 250.461025
+L 648.591617 247.228512
+L 647.960438 253.457606
+z
+" style="fill: #455e72; stroke: #455e72; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="738.14112" y="227.449725" transform="rotate(-0 738.14112 227.449725)">Top 100 per query</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(683.65137 253.558312)">Compare with qrels</text>
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(709.30462 267.3764)">nDCG@10</text>
+    <text style="fill: #ffffff; font: 11.2px 'DejaVu Sans'" transform="translate(705.14487 281.194487)">Recall@100</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="fill: #152d43; font: 700 21px 'DejaVu Sans'; text-anchor: start" x="43.2" y="45" transform="rotate(-0 43.2 45)">Three ways to rank the same financial passages</text>
+  </g>
+  <g id="text_12">
+   <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: start" x="43.2" y="74.25" transform="rotate(-0 43.2 74.25)">All methods search the full FiQA collection. Relevance labels enter only at evaluation.</text>
+  </g>
+  <g id="text_13">
+   <text style="fill: #455e72; font: 10.3px 'DejaVu Sans'; text-anchor: start" x="43.2" y="427.95" transform="rotate(-0 43.2 427.95)">The five random runs use separate seeds. BM25 and E5 use fixed settings with no FiQA fine-tuning.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9ad0050e73">
+   <rect x="30.24" y="96.75" width="803.52" height="294.75"/>
+  </clipPath>
+ </defs>
+</svg>

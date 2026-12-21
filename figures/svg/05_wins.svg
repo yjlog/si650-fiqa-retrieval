@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="450pt" viewBox="0 0 864 450" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-20T17:04:16.105517</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 450
+L 864 450
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 146.88 351
+L 829.44 351
+L 829.44 144
+L 146.88 144
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 146.88 220.183284
+L 268.013333 220.183284
+L 268.013333 153.409091
+L 146.88 153.409091
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #3866ab"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 146.88 341.590909
+L 209.026667 341.590909
+L 209.026667 274.816716
+L 146.88 274.816716
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #3866ab"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 268.013333 220.183284
+L 509.226667 220.183284
+L 509.226667 153.409091
+L 268.013333 153.409091
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #dce5eb"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 209.026667 341.590909
+L 593.493333 341.590909
+L 593.493333 274.816716
+L 209.026667 274.816716
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #dce5eb"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 509.226667 220.183284
+L 829.44 220.183284
+L 829.44 153.409091
+L 509.226667 153.409091
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #007866"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 593.493333 341.590909
+L 829.44 341.590909
+L 829.44 274.816716
+L 593.493333 274.816716
+z
+" clip-path="url(#pdd4d79f24f)" style="fill: #007866"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="146.88" y="363.618125" transform="rotate(-0 146.88 363.618125)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="252.213333" y="363.618125" transform="rotate(-0 252.213333 363.618125)">100</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="357.546667" y="363.618125" transform="rotate(-0 357.546667 363.618125)">200</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="462.88" y="363.618125" transform="rotate(-0 462.88 363.618125)">300</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="568.213333" y="363.618125" transform="rotate(-0 568.213333 363.618125)">400</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="673.546667" y="363.618125" transform="rotate(-0 673.546667 363.618125)">500</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="778.88" y="363.618125" transform="rotate(-0 778.88 363.618125)">600</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="829.44" y="363.618125" transform="rotate(-0 829.44 363.618125)">648</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: middle" x="488.16" y="379.231875" transform="rotate(-0 488.16 379.231875)">Test questions</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9"/>
+     <g id="text_10">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: end" x="143.38" y="191.35525" transform="rotate(-0 143.38 191.35525)">nDCG@10</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: end" x="143.38" y="312.762875" transform="rotate(-0 143.38 312.762875)">Recall@100</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 146.88 351
+L 829.44 351
+" style="fill: none; stroke: #dce5eb; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="fill: #ffffff; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="207.446667" y="190.93525" transform="rotate(-0 207.446667 190.93525)">115</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #ffffff; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="177.953333" y="312.342875" transform="rotate(-0 177.953333 312.342875)">59</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #152d43; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="388.62" y="190.93525" transform="rotate(-0 388.62 190.93525)">229</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #152d43; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="401.26" y="312.342875" transform="rotate(-0 401.26 312.342875)">365</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #ffffff; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="669.333333" y="190.93525" transform="rotate(-0 669.333333 190.93525)">304</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #ffffff; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="711.466667" y="312.342875" transform="rotate(-0 711.466667 312.342875)">224</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_10">
+     <path d="M 157.68 126.564375
+L 181.68 126.564375
+L 181.68 118.164375
+L 157.68 118.164375
+z
+" style="fill: #3866ab"/>
+    </g>
+    <g id="text_18">
+     <text style="fill: #152d43; font: 12px 'DejaVu Sans'; text-anchor: start" x="191.28" y="126.564375" transform="rotate(-0 191.28 126.564375)">BM25 wins</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 279.954375 126.564375
+L 303.954375 126.564375
+L 303.954375 118.164375
+L 279.954375 118.164375
+z
+" style="fill: #dce5eb"/>
+    </g>
+    <g id="text_19">
+     <text style="fill: #152d43; font: 12px 'DejaVu Sans'; text-anchor: start" x="313.554375" y="126.564375" transform="rotate(-0 313.554375 126.564375)">Tie</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 355.22625 126.564375
+L 379.22625 126.564375
+L 379.22625 118.164375
+L 355.22625 118.164375
+z
+" style="fill: #007866"/>
+    </g>
+    <g id="text_20">
+     <text style="fill: #152d43; font: 12px 'DejaVu Sans'; text-anchor: start" x="388.82625" y="126.564375" transform="rotate(-0 388.82625 126.564375)">E5 wins</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="fill: #152d43; font: 700 21px 'DejaVu Sans'; text-anchor: start" x="43.2" y="45" transform="rotate(-0 43.2 45)">Which method wins on each question?</text>
+  </g>
+  <g id="text_22">
+   <text style="fill: #455e72; font: 12px 'DejaVu Sans'; text-anchor: start" x="43.2" y="74.25" transform="rotate(-0 43.2 74.25)">Counts compare the two scores for the same test question. Ties include joint misses.</text>
+  </g>
+  <g id="text_23">
+   <text style="fill: #455e72; font: 10.3px 'DejaVu Sans'; text-anchor: start" x="43.2" y="427.95" transform="rotate(-0 43.2 427.95)">A score difference of at most 10⁻¹² in absolute value counts as a tie. Each row sums to 648.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdd4d79f24f">
+   <rect x="146.88" y="144" width="682.56" height="207"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "runs": 15,
+  "metric_rows": 8536,
+  "ranked_pairs": 853600,
+  "progress_check_deltas": [
+    {
+      "split": "dev",
+      "method": "random",
+      "ndcg_at_10": 0.0,
+      "recall_at_100": 0.0
+    },
+    {
+      "split": "dev",
+      "method": "bm25",
+      "ndcg_at_10": -1.6653345369377348e-16,
+      "recall_at_100": 2.220446049250313e-16
+    },
+    {
+      "split": "dev",
+      "method": "e5",
+      "ndcg_at_10": -1.6653345369377348e-16,
+      "recall_at_100": 1.1102230246251565e-16
+    },
+    {
+      "split": "test",
+      "method": "random",
+      "ndcg_at_10": 0.0,
+      "recall_at_100": 0.0
+    },
+    {
+      "split": "test",
+      "method": "bm25",
+      "ndcg_at_10": -1.942890293094024e-16,
+      "recall_at_100": 1.1102230246251565e-16
+    },
+    {
+      "split": "test",
+      "method": "e5",
+      "ndcg_at_10": 2.220446049250313e-16,
+      "recall_at_100": 1.1102230246251565e-16
+    }
+  ]
+}

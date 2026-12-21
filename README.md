@@ -1,36 +1,97 @@
-# Financial Question-Answering Retrieval on FiQA
+# Financial question-answering retrieval on FiQA
 
-SI 650 / EECS 549 progress check. This project compares random retrieval, untuned BM25, and one fixed pretrained E5 model over the complete BEIR FiQA corpus. All methods return 100 unique original document IDs for each query. No FiQA fine-tuning or test-based tuning was performed.
+This SI 650 / EECS 549 project compares random sampling, BM25 and E5-small-v2 on the same 57,638 passages. Search returns existing text, IDs and ranking scores. No hosted model API, reranking, generation or FiQA training is involved.
 
-| Method | Test nDCG@10 | Test Recall@100 |
+## Test results
+
+| Method | nDCG@10 | Recall@100 |
 | --- | ---: | ---: |
-| Random, five seeds (mean ± sample SD) | 0.00012 ± 0.00027 | 0.00240 ± 0.00205 |
-| BM25 (k1 = 1.2, b = 0.75) | 0.24896 | 0.55330 |
-| intfloat/e5-small-v2 | 0.37447 | 0.68117 |
+| Random, 5 seeds (mean ± sample SD) | 0.00012 ± 0.00027 | 0.00240 ± 0.00205 |
+| BM25, k1 = 1.2, b = 0.75 | 0.24896 | 0.55330 |
+| intfloat/e5-small-v2 | **0.37447** | **0.68117** |
 
-These are measured scores on the 648 official test queries searching 57,638 documents. Development results and individual random-seed scores are in the committed metric files. E5 improved the aggregate test scores by 0.12551 and 0.12787 respectively; no statistical significance claim is made.
+E5 improved mean nDCG by 0.12551 across 648 test questions. BM25 still won 115 individual comparisons. For “How does pre-market trading work?” BM25 ranked the labeled passage first, E5 ranked it 37th. Both received full recall. [See six cases](team_handoff/case_notes.md), [the test differences](final/paired_test.csv), [paired intervals](final/confidence_intervals.csv) and [limitations](team_handoff/findings.md).
 
-## Reproduce
+![Full-corpus retrieval and evaluation](figures/png/01_pipeline.png)
 
-From this directory, use a Python environment with the dependencies in requirements.txt. The measured CUDA run used PyTorch 2.8.0+cu128 on an RTX 5060 Laptop GPU, Transformers 4.57.1, NumPy 1.26.4, and NLTK 3.9.2. Install the PyTorch build appropriate for your GPU or use the slower CPU option. The script does not require API credentials or hosted model inference.
+## Install
 
-    python -m pip install -r requirements.txt
-    python fetch_assets.py all --revision ffb93f3bd4047442299a41ebb6fa998a38507c52
-    python experiment.py all --device cuda --batch-size 48
-    python analyze.py
+From the extracted code directory or repository root, use a fresh Python 3.9 or 3.11 environment. The recorded runs used 64-bit Python 3.9.13 on Windows. Set up a virtual environment, then activate it in your shell.
 
-For only the baselines, run the following:
+```sh
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# macOS or Linux instead
+# source .venv/bin/activate
+python -m pip install --upgrade pip
+```
 
-    python fetch_assets.py data
-    python experiment.py baselines
+On Windows or Linux install the appropriate PyTorch wheel first. For the measured NVIDIA setup use the first command. For CPU only use the second. On macOS omit both and let requirements install PyTorch.
 
-For CPU dense retrieval, pass the CPU device option; the encoder then runs in float32 and scores may differ slightly. The CUDA setting uses float16 encoder weights, float32 pooling and normalization, and exact full-corpus inner products in float32.
+```sh
+# NVIDIA
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+# CPU alternative
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+```
 
-## Evidence and methods
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+```
 
-- results/data_stats.json and results/data_manifest.json: audited counts, whitespace-token lengths, and SHA-256 hashes of the acquired [BEIR FiQA](https://github.com/beir-cellar/beir#beir-datasets) archive and its files.
-- results/baseline_metrics.json: fixed parameters, five random seeds, separate development and test results, and timing.
-- results/e5_metrics.json: fixed [E5 checkpoint](https://huggingface.co/intfloat/e5-small-v2), execution settings, split-level metrics, and timing.
-- Each run writes a compressed ranking and a per-query CSV under results/. The analyze.py script recomputes all metrics from the saved ranks, verifies complete split coverage and unique IDs, and writes case analysis locally.
+## Fast verification without encoding documents
 
-FiQA positives come from the official qrels. Unjudged documents receive zero credit; their relevance is unverified. We preserve original document IDs, including empty texts. BM25 uses case-folded alphanumeric tokens, Porter stemming, and no stopword removal. E5 uses the model's query and passage prefixes, 512-token truncation, attention-mask mean pooling, and L2 normalization. Ties are resolved by ascending string document ID. Dataset files, model weights, and per-query run files are downloaded or generated locally.
+```sh
+python fetch_assets.py data
+python analyze.py
+python generate_figures.py
+```
+
+Only the first command needs network access. The other two verify all saved rankings and regenerate tables and figures. Expect 15 runs, 8,536 query rows and 853,600 ranked pairs. Analysis checks coverage, unique IDs, score order, lexical tie order and agreement with independently recomputed per-question metrics. No model download is needed for this path.
+
+## Interactive search
+
+```sh
+python fetch_assets.py all
+python smoke_test.py
+python search.py --method bm25 --query "How does pre-market trading work?" --top-k 3
+python search.py --method both --query "Can I send a money order from USPS as a business?" --top-k 5
+python search.py
+```
+
+The smoke test uses 100 real passages with CPU inference in a temporary directory. BM25 needs only the dataset. The first E5 search builds a full document cache if missing. Allow extra time on CPU. In the prompt type `/bm25`, `/e5`, `/both` or `/quit`. Set `--full` for full text, `--top-k` for 1–100 hits (default 10), and `--device cpu` to force CPU. Each score belongs to its own method.
+
+For the optional side-by-side web demo run the two commands below, then open the local URL printed by Streamlit. Select the method and number of hits, enter an English question and press Search.
+
+```sh
+python -m pip install -r requirements-demo.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+## Full reproduction
+
+Full runs replace the corresponding files under `final/` and `figures/`. Use a fresh copy to keep the release measurements intact.
+
+```sh
+python fetch_assets.py all
+python run_experiments.py --all --rebuild --device auto
+python check_search.py
+```
+
+This builds both indexes, runs dev and test with the settings in [main.json](configs/main.json), benchmarks single queries, audits token lengths, verifies every ranking and exports eight figures as PNG, PDF and SVG. Omitting `--rebuild` allows the validated device-specific document cache to be reused. Omitting `--all` skips the analysis and drawing subprocesses. The reference run on an RTX 5060 Laptop GPU recorded about 89 seconds for E5 setup. Times vary with hardware. CPU runs use float32 and can differ in close rankings from CUDA float16.
+
+The cache under `cache/<device>/` holds document IDs, normalized vectors and build metadata. A full run also caches the benchmark question embeddings by exact normalized text to avoid differences caused by FP16 batch padding. New user questions are encoded on demand and never added to this disk cache. No judgments or saved ranks are used by the search interfaces. The latency experiment always encodes the query. After a full run `check_search.py` checks interactive top-ten IDs against the saved rankings on the same device.
+
+## Evidence and handoff
+
+- [Methods](team_handoff/methods.md) explains the preprocessing, custom BM25, model, split and metric conventions. [FiQA](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip) and the [pinned E5 checkpoint](https://huggingface.co/intfloat/e5-small-v2/tree/ffb93f3bd4047442299a41ebb6fa998a38507c52) are fetched from their providers. Keep their attribution and terms when reusing them.
+- [Summary](final/summary.csv) and [per-query metrics](final/per_query.csv) use official dev and test qrels. Each compressed JSONL file in [runs](final/runs) stores a string query ID and an ordered list of [document ID, score] pairs. Rank starts at 1. Method, split and optional seed are encoded by the filename. [Run manifest](final/run.json) records the code revision, configuration, hardware and timing. The four files in `results/` preserve historical progress-check aggregates for regression checks.
+- [Development ablation](final/ablation_dev.csv), [length groups](final/length_groups.csv) and [efficiency](final/efficiency.csv) are separate analyses. See [team instructions](team_handoff/START.md) for the writing and presentation material. The study notes describe the frozen release. Update the notes if you change the data, methods or measurements.
+- To package this release with an offline viewer, run `python build_handoff.py ../SI650_Final_Team_Handoff` from an unmodified copy. Choose an unused output name. Open the resulting folder’s `index.html`. Figures and tables work offline.
+- Code, experiments and analysis were prepared with Codex assistance. The report and presentation are separate team deliverables. Record actual authorship, verification and AI use in accordance with course instructions.
+
+## Troubleshooting
+
+If a file fails validation, move the affected data or model directory aside and rerun the downloader. Use `--rebuild` for a damaged vector cache. If CUDA runs out of memory, switch to CPU. A CPU-only machine need not repeat full encoding to audit the reference scores. No local paths, model weights, GitHub credentials or private API keys are required in the submission.

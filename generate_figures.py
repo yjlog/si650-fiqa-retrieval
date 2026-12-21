@@ -50,6 +50,11 @@ def export(fig, name, foot):
         dest = ROOT / "figures" / ext / f"{name}.{ext}"
         dest.parent.mkdir(exist_ok=True, parents=True)
         fig.savefig(dest, dpi=200, facecolor="white")
+        if ext == "svg":
+            lines = dest.read_text(encoding="utf8").splitlines()
+            dest.write_text(
+                "\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8"
+            )
     plt.close(fig)
 
 
@@ -240,16 +245,16 @@ def charts():
     ax.set_ylabel("E5 minus BM25")
     ax.set_xlabel("Question order")
     ax.text(
-        0.03,
-        0.85,
+        0.08,
+        0.12,
         "BM25 ranks better",
         color=BLUE,
         transform=ax.transAxes,
         weight="bold",
     )
     ax.text(
-        0.93,
-        0.08,
+        0.81,
+        0.85,
         "E5 ranks better",
         color=GREEN,
         transform=ax.transAxes,

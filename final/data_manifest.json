@@ -1,0 +1,27 @@
+{
+  "source": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip",
+  "archive_sha256": "32c7df99ed21252fdfb2cf3f5673502a8d245ee0c44c4a133570d92ce2b3ad02",
+  "archive_file_utc": "2026-11-10T01:01:52.057785+00:00",
+  "members": {
+    "corpus.jsonl": {
+      "bytes": 47949497,
+      "sha256": "ff593e4df9933955dc3af83be0c3fa28ac7465f627e08c2e53593e734d506517"
+    },
+    "queries.jsonl": {
+      "bytes": 706247,
+      "sha256": "eede1e61d4a0188940239b53ebc2da91f577a6a34679c812d1eb9090c29877bc"
+    },
+    "qrels/train.tsv": {
+      "bytes": 209842,
+      "sha256": "e46a99529aa61b12e086a5c057e4e0ecaeda9502e53d5fe855efce778f1ec59a"
+    },
+    "qrels/dev.tsv": {
+      "bytes": 18327,
+      "sha256": "03b27e547cd29dc721c3b93ce8ddd70df6b2d0ce954d8ef3659d386e8cd72c11"
+    },
+    "qrels/test.tsv": {
+      "bytes": 25256,
+      "sha256": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44"
+    }
+  }
+}

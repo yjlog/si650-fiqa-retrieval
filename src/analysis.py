@@ -117,7 +117,7 @@ def inspect_cases(corpus, queries, truth, ranks, rows):
                     doc_id=doc,
                     label="positive" if doc in truth[q] else "unjudged",
                     **pos,
-                    excerpt=corpus[doc][:450],
+                    excerpt=corpus[doc][:450].rstrip(),
                 )
             )
     table(OUT / "cases.csv", examples)
