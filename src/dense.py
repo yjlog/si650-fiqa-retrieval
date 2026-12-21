@@ -1,11 +1,14 @@
 """Exact E5 retrieval with a device-specific, validated document cache."""
 
 import json
+import os
 import time
 
 import numpy as np
 
 from .common import CACHE, CFG, MAX_LEN, MODEL, dump, load, sha
+
+os.environ.setdefault("USE_TF", "0")
 
 
 def validate_vectors(v, n, width):
@@ -97,6 +100,26 @@ class Dense:
         self.docs = torch.from_numpy(docs).to(self.device)
         self.cache_seconds = time.perf_counter() - start
         self.size = docs.nbytes
+        self.query_cache = {}
+        self.query_path = folder / "queries.npz"
+        self.signature = sha(json.dumps(self.meta, sort_keys=True).encode())
+        if not self.built and self.query_path.exists():
+            with np.load(self.query_path, allow_pickle=False) as saved:
+                if saved["signature"].item() == self.signature:
+                    keys, vec = saved["texts"], saved["vectors"]
+                    validate_vectors(vec, len(keys), self.width)
+                    self.query_cache = dict(zip(keys, vec))
+
+    def save_queries(self):
+        """Persist only benchmark text and embeddings. Never cache users' input."""
+        tmp = self.query_path.with_suffix(".tmp.npz")
+        np.savez(
+            tmp,
+            texts=list(self.query_cache),
+            vectors=list(self.query_cache.values()),
+            signature=self.signature,
+        )
+        tmp.replace(self.query_path)
 
     def encode(self, texts, prefix):
         import torch
@@ -122,10 +145,21 @@ class Dense:
         validate_vectors(vectors, len(texts), self.width)
         return vectors
 
-    def search(self, texts, k=100):
+    def search(self, texts, k=100, *, remember=False):
+        vec = self.encode(texts, "query: ")
+        if remember:
+            self.query_cache.update(zip(texts, vec))
+        return self.rank(vec, k)
+
+    def query(self, text, k):
+        # FP16 single-text encoding can shift close ties versus a padded batch.
+        if text in self.query_cache:
+            return self.rank(self.query_cache[text][None, :], k)[0]
+        return self.search([text], k)[0]
+
+    def rank(self, vec, k):
         import torch
 
-        vec = self.encode(texts, "query: ")
         ranked = []
         with torch.inference_mode():
             for start in range(0, len(vec), 32):

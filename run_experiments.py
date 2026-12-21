@@ -172,7 +172,7 @@ def main(device, rebuild):
         tasks.extend(
             [
                 ("bm25", "", lambda: [bm.search(q) for q in questions]),
-                ("e5", "", lambda: dense.search(questions)),
+                ("e5", "", lambda: dense.search(questions, remember=True)),
             ]
         )
         if split == "dev":
@@ -200,6 +200,7 @@ def main(device, rebuild):
             )
         if split == "dev":
             del ablation
+    dense.save_queries()
     table(OUT / "per_query.csv", rows)
     table(OUT / "experiment_log.csv", log)
     benchmark(

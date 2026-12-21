@@ -93,6 +93,7 @@ def read_data(save=True):
 
     def measure(values, title_count):
         lengths = [len(v.split()) for v in values]
+        chars = np.asarray(list(map(len, values)))
         return {
             "records": len(values),
             "nonempty_titles": title_count,
@@ -108,8 +109,8 @@ def read_data(save=True):
                     map(
                         float,
                         [
-                            np.mean(list(map(len, values))),
-                            *np.percentile(list(map(len, values)), [50, 95, 100]),
+                            chars.mean(),
+                            *np.percentile(chars, [50, 95, 100]),
                         ],
                     ),
                 )
@@ -120,6 +121,5 @@ def read_data(save=True):
     stats["queries"] = measure(list(queries.values()), query_titles)
     if save:
         dump(OUT / "data_stats.json", stats)
-    if save:
         dump(OUT / "data_manifest.json", manifest)
     return corpus, queries, qrels

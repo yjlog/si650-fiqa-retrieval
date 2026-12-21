@@ -10,3 +10,6 @@ __pycache__/
 *_per_query.csv
 reports/
 results/analysis.json
+
+.ruff_cache/
+!final/runs/*.jsonl.gz
